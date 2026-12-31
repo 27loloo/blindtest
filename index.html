@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blindtest QR</title>
-<meta name="claude:search" content="Jeu de blindtest musical en français avec 428 morceaux : variété, pop française, tubes internationaux, chansons lusophones et rap. Un bouton tire un morceau et affiche son QR code Apple Music à scanner, un autre révèle le titre, l'artiste et l'année avec une pluie de confettis ; un bouton donne jusqu'à quatre indices, et on peut compter les points de 1 à 10 joueurs. Le QR lance le morceau complet ou un extrait de 30 secondes. Pochette de disque et vinyle sur rayons colorés ; le décor change avec le style quand la réponse apparaît : plateau télé rétro, années 80, club, azulejos ou affiche de concert. Quiz musical, jeu de soirée façon cartes à scanner.">
+<meta name="claude:search" content="Jeu de blindtest musical en français avec 439 morceaux : variété, pop française, tubes internationaux, chansons lusophones et rap. Un bouton tire un morceau et affiche son QR code Apple Music à scanner, un autre révèle le titre, l'artiste et l'année avec une pluie de confettis ; un bouton donne jusqu'à quatre indices, et on peut compter les points de 1 à 10 joueurs. Le QR lance le morceau complet ou un extrait de 30 secondes. Pochette de disque et vinyle sur rayons colorés ; le décor change avec le style quand la réponse apparaît : plateau télé rétro, années 80, club, azulejos ou affiche de concert. Quiz musical, jeu de soirée façon cartes à scanner.">
 <style>
 :root{color-scheme:light;--ink:#1d1226;--card:#fff;--hot:#d81e4a;--bg:#ffd02b;--f:"Dela Gothic One"}
 *{box-sizing:border-box;min-width:0}
@@ -2723,6 +2723,7 @@ Ray Charles|Hit the Road Jack|1961
 Kings of Leon|Sex on Fire|2008
 The Killers|Mr. Brightside|2003
 Beyoncé|Irreplaceable|2006
+Radiohead|Creep|1992
 Radiohead|No Surprises|1997
 Evanescence|Bring Me to Life|2003
 Michael Jackson|Don't Stop 'Til You Get Enough|1979
@@ -2845,6 +2846,7 @@ João Pedro Pais|Ninguém (É de Ninguém)|1997
 Lena d'Água|Sempre Que o Amor Me Quiser|1984
 Dina|Amor de Água Fresca|1992
 Ágata|Comunhão de Bens|1997
+PEDRO SAMPAIO, MC Meno K & Melody|JETSKI|2025
 Nuno Ribeiro, Calema & Mariza|Maria Joana|2023
 Mickael Carreira & Enrique Iglesias|Bailando (Portuguese Version)|2014
 José Malhoa|Baile de Verão|2004
@@ -2895,8 +2897,17 @@ Kendrick Lamar|HUMBLE.|2017
 Drake|God's Plan|2018
 Travis Scott|SICKO MODE|2018
 Ninho|Dis-moi que tu m'aimes|2017
+Damso|E. Signaler|2017
+Ninho|Putana|2019
+Hamza|Life|2017
+PNL|La misère est si belle|2019
 Fababy & Aya Nakamura|Love d'un voyou|2015
-Nekfeu & Nemir|Princesse|2015`};
+4Keus Gang|O'KCLH|2017
+SCH|Je la connais|2016
+Still Fresh|Une danse|2016
+Nekfeu & Nemir|Princesse|2015
+Theodora & Guy2Bezbar|PAY!|2024
+Tiakola|Caméléon|2026`};
 // Liens Apple Music : [page du morceau, extrait 30 s]
 const LINKS={
 "Édith Piaf|La Vie en rose": [
@@ -4219,6 +4230,10 @@ const LINKS={
 "https://music.apple.com/ch/album/whos-lovin-you/1440918209?i=1440918342",
 "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/95/dd/2c/95dd2c6f-771d-fe9f-d03a-d9228f6953e1/mzaf_7521318960999001553.plus.aac.p.m4a"
 ],
+"PEDRO SAMPAIO, MC Meno K & Melody|JETSKI": [
+"https://music.apple.com/ch/album/jetski/1860312605?i=1860312608",
+"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/af/3e/d4af3e06-d64e-76a7-b352-ffc9f6f010de/mzaf_2815930498360647028.plus.aac.p.m4a"
+],
 "Aya Nakamura|Copines": [
 "https://music.apple.com/ch/album/copines/1439927620?i=1439927924",
 "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a8/bb/13/a8bb13ba-1039-435d-78e2-5af93af1b9bc/mzaf_515988519976359767.plus.aac.p.m4a"
@@ -4330,6 +4345,10 @@ const LINKS={
 "Beyoncé|Irreplaceable": [
 "https://music.apple.com/ch/album/irreplaceable/296790269?i=296790943",
 "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/56/df/8256df83-a325-9e57-4517-bcc7fb2ce771/mzaf_12235201194677083861.plus.aac.p.m4a"
+],
+"Radiohead|Creep": [
+"https://music.apple.com/ch/album/creep/1097862062?i=1097862231",
+"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/07/a1/9107a13f-9179-34a9-89d6-a9569777195c/mzaf_9360083878255871917.plus.aac.p.m4a"
 ],
 "Radiohead|No Surprises": [
 "https://music.apple.com/ch/album/no-surprises/1097861387?i=1097861842",
@@ -4443,9 +4462,37 @@ const LINKS={
 "https://music.apple.com/fr/album/dis-moi-que-tu-maimes/1240175745?i=1240176558",
 "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview127/v4/87/f8/07/87f807fc-2b40-bd60-5a26-08e7dcf7c065/mzaf_7496363750140212193.plus.aac.p.m4a"
 ],
+"Damso|E. Signaler": [
+"https://music.apple.com/ch/album/%CE%B5-signaler/1440888455?i=1440888894",
+"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c5/24/84/c524842d-5480-9174-c92f-49caf9a1514f/mzaf_2356499281185622089.plus.aac.p.m4a"
+],
+"Ninho|Putana": [
+"https://music.apple.com/ch/album/putana/1453399177?i=1453399352",
+"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/02/27/19022762-09e2-53d4-c40a-281e8aad0d47/mzaf_5169678630427606498.plus.aac.p.m4a"
+],
+"Hamza|Life": [
+"https://music.apple.com/ch/album/life/1296240468?i=1296240469",
+"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f4/83/ed/f483ed67-5365-8694-bc44-d0262dfa3442/mzaf_10253592701720536839.plus.aac.p.m4a"
+],
+"PNL|La misère est si belle": [
+"https://music.apple.com/ch/album/la-mis%C3%A8re-est-si-belle/1663879853?i=1663881382",
+"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/f1/62/6ef16204-3d42-7387-2e56-028463b2c5b5/mzaf_2571946764446934565.plus.aac.p.m4a"
+],
 "Fababy & Aya Nakamura|Love d'un voyou": [
 "https://music.apple.com/ch/album/love-dun-voyou-feat-aya-nakamura/1674540965?i=1674540966",
 "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/da/57/96/da5796ff-e323-21ab-dd9a-ef4ab3d61550/mzaf_16438189030380817610.plus.aac.p.m4a"
+],
+"4Keus Gang|O'KCLH": [
+"https://music.apple.com/ch/album/okclh/1414899646?i=1414900554",
+"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/48/70/16/48701617-232f-f18c-0bfb-15a837e205be/mzaf_14776224913308912264.plus.aac.p.m4a"
+],
+"SCH|Je la connais": [
+"https://music.apple.com/ch/album/je-la-connais/1444175222?i=1444175671",
+"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/97/45/1297450c-bf9b-92ea-9e06-7b0fa2968097/mzaf_11508099568307931559.plus.aac.p.m4a"
+],
+"Still Fresh|Une danse": [
+"https://music.apple.com/ch/album/une-danse/1262048070?i=1262049007",
+"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c1/68/3a/c1683ad8-99fd-71c8-a48f-c45e8d991bc4/mzaf_1622678019435050424.plus.aac.p.m4a"
 ],
 "Nekfeu & Nemir|Princesse": [
 "https://music.apple.com/ch/album/princesse-feat-nemir/1440826417?i=1440827174",
@@ -4470,6 +4517,10 @@ const LINKS={
 "Aya Nakamura & Joé Dwèt Filé|Baddies": [
 "https://music.apple.com/ch/album/baddies/1812907099?i=1812907412",
 "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d3/71/03/d37103cb-b31c-c100-2fa6-c57ddbd4e6a8/mzaf_8405622600800586737.plus.aac.p.m4a"
+],
+"Theodora & Guy2Bezbar|PAY!": [
+"https://music.apple.com/ch/album/pay/1808423611?i=1808423613",
+"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f2/5f/02/f25f0225-7665-064a-dd02-fa1405383a79/mzaf_10564962139656651636.plus.aac.p.m4a"
 ],
 "Amel Bent|Ma philosophie": [
 "https://music.apple.com/ch/album/ma-philosophie/202124348?i=202124869",
@@ -4606,6 +4657,10 @@ const LINKS={
 "Amália Rodrigues|Fado Português": [
 "https://music.apple.com/ch/album/fado-portugu%C3%AAs/1525512423?i=1525512424",
 "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ca/0b/d5/ca0bd50f-7b3b-09d8-2fa7-ffaa4f63e2c4/mzaf_6467721483465270888.plus.aac.p.m4a"
+],
+"Tiakola|Caméléon": [
+"https://music.apple.com/ch/album/cam%C3%A9l%C3%A9on/6809754889?i=6809755037",
+"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2b/5d/ff/2b5dffa1-0fe9-8e1d-a285-59f888ea91ad/mzaf_14102372325728641839.plus.aac.p.m4a"
 ],
 "Khaled|C'est la vie": [
 "https://music.apple.com/ch/album/cest-la-vie/1443473309?i=1443473542",
